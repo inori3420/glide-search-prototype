@@ -304,11 +304,11 @@ svg{flex-shrink:0}
 .plist{display:flex;flex-direction:column}
 .plrow{display:flex;align-items:center;gap:24px;width:100%;padding:20px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink)}
 .pl-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
-.pl-date,.pl-type{font:500 13px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--meta);white-space:nowrap}
-.pl-title{font:400 22px/1.3 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-date,.pl-type{font:300 14px/1.2 var(--body);text-transform:uppercase;color:var(--meta);white-space:nowrap} /* Body 3/UPPER CASE */
+.pl-title{font:300 20px/32px var(--body); /* Body 1/Normal Case */white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plrow:hover .pl-title{text-decoration:underline;text-underline-offset:4px}
 .is-mobile .plrow{padding:16px 0;gap:16px}
-.is-mobile .pl-title{font-size:18px;white-space:normal}
+.is-mobile .pl-title{font:300 16px/1.5 var(--body);white-space:normal} /* Body 2/Normal case */
 .more{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tab-off);font-size:14px}
 .pbtn{height:37px;padding:0 16px;border-radius:4px;background:var(--purple);color:var(--white);font:700 14px/16px var(--body);text-transform:uppercase}
 .pbtn:hover{background:var(--purple-ink)}
@@ -542,7 +542,7 @@ const opt=it=>`data-act="pick" data-id="${it.id}" data-opt="${optIdx++}" role="o
 const optRaw=()=>`data-opt="${optIdx++}"`;
 const countries=()=>['Maldives','Indonesia','Sri Lanka','Fiji'].map(n=>ITEMS.find(i=>i.kind==='country'&&i.name===n));
 const dtile=it=>`<button type="button" class="dtile" ${opt(it)}><img src="${IMG(it.img)}" alt="" loading="lazy"><span>${esc(it.name)}</span></button>`;
-const glabel=g=>`<div class="glabel"><span>${g.t}</span><em>${g.items.length}</em></div>`;
+const glabel=g=>`<div class="glabel"><span>${g.t}</span></div>`;
 const shown=g=>g.items.slice(0,CAP[g.k]);
 function noResults(){
   const dym=didYouMean();
@@ -700,14 +700,14 @@ function renderResults(){
   if(state.tab!=='all'&&!by[state.tab]) state.tab='all';
   // Tabs follow the result groups; empty groups are hidden.
   $('#r-tabs').innerHTML=list.length?[['all','All',list.length],...gs.map(g=>[g.k,g.t,g.items.length])].map(([k,l,n])=>
-    `<button type="button" class="tab" role="tab" data-act="tab" data-val="${k}" aria-selected="${state.tab===k}">${l}<em>${n}</em></button>`).join(''):'';
+    `<button type="button" class="tab" role="tab" data-act="tab" data-val="${k}" aria-selected="${state.tab===k}">${l}</button>`).join(''):'';
   $('#r-tabs').hidden=!list.length;
   let html='';
   if(!qOk()) html=`<div class="nores"><h4>Search Glide</h4><p>Type a country, region, resort, charter or page above.</p></div>`;
   else if(!list.length) html=noResults()+`<div class="r-sec"><h3>Popular destinations</h3><div class="cards">${countries().slice(0,3).map(c=>scard(c,true)).join('')}</div></div>`;
   else {
     const want=k=>by[k]&&(state.tab==='all'||state.tab===k);
-    const head=g=>`<h3>${g.t}<em>${g.items.length}</em></h3>`;
+    const head=g=>`<h3>${g.t}</h3>`;
     if(want('country')) html+=`<div class="r-sec">${head(by.country)}<div class="cards">${by.country.items.map(it=>scard(it,true)).join('')}</div></div>`;
     if(want('region')) html+=`<div class="r-sec">${head(by.region)}<div class="cards">${by.region.items.map(it=>scard(it,true)).join('')}</div></div>`;
     if(want('subcat')) html+=`<div class="r-sec">${head(by.subcat)}<div class="cards">${by.subcat.items.map(it=>scard(it,true)).join('')}</div></div>`;
