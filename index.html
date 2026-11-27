@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>
 /* Values taken from the Figma frames (Search Bar section):
-   A = header field + 560px dropdown, B = white 600px modal, C = black mega panel, D = full-screen search,
+   Option A = white 600px search modal, Option B = black mega panel,
    Results page = Subheader Title Cards. Result groups: Countries, Regions, Subcategories, Products, Pages. */
 :root{
   --purple:#56578B; --purple-ink:#373858; --ink:#333333; --meta:#666666; --line:#E6E6EE; --sel:#EEEEF2; --thumb:#EFEFF4;
@@ -62,9 +62,8 @@ svg{flex-shrink:0}
 .menu{display:flex;gap:40px}
 .menu a{color:inherit;text-decoration:none;font:700 14px/21px var(--body);text-transform:uppercase}
 .menu a:hover{text-decoration:underline;text-underline-offset:4px}
-.hdr.a .menu,.hdr.b .menu,.hdr.d .menu{margin-left:30px}
+.hdr.b .menu{margin-left:30px}
 .hdr.c .menu{position:absolute;left:50%;transform:translateX(-50%)}
-.hdr.d.open .menu{position:absolute;left:50%;transform:translateX(-50%);margin:0}
 .hdr-right{margin-left:auto;display:flex;align-items:center;gap:24px}
 .s-trigger{display:flex;align-items:center;gap:8px;font:700 14px/16px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
 .s-trigger:hover span{text-decoration:underline;text-underline-offset:4px}
@@ -73,7 +72,7 @@ svg{flex-shrink:0}
 .m-btn{display:none;width:40px;height:40px;align-items:center;justify-content:center;color:var(--white)}
 .is-mobile .hdr{height:64px;margin-bottom:-64px;padding:0 10px 0 16px}
 .is-mobile .hdr .logo{width:96px;height:29px}
-.is-mobile .menu,.is-mobile .s-trigger,.is-mobile .s-icon,.is-mobile .d-trig{display:none}
+.is-mobile .menu,.is-mobile .s-trigger,.is-mobile .s-icon{display:none}
 .is-mobile .hdr-right{gap:4px}
 .is-mobile .m-btn{display:inline-flex}
 .is-mobile .enquire{height:32px;padding:0 12px;font-size:12px;margin:0 6px}
@@ -140,39 +139,6 @@ svg{flex-shrink:0}
 .cchip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border:1px solid rgba(255,255,255,.9);border-radius:4px;font:400 15px/1.2 var(--body);color:var(--white);text-align:left}
 .cchip:hover,.cchip.active{background:var(--d-sel)}
 
-/* ---------- Option A · Inline dropdown (header field) ---------- */
-.a-field{display:flex;align-items:center;gap:10px;width:226px;height:37px;padding:0 6px 0 12px;background:var(--white);border:2px solid transparent;border-radius:4px;color:var(--ink);text-align:left}
-.a-field.on{border-color:var(--purple)}
-.a-field input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font:400 14px/1 var(--body);color:var(--ink)}
-.a-field input::placeholder,.d-trig span{color:var(--meta)}
-.a-field .clear{width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.d-trig span{flex:1;font:400 14px/1 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.a-mrow{display:none}
-.a-wrap{position:absolute;inset:0;z-index:28;pointer-events:none}
-.a-scrim{position:absolute;inset:0;pointer-events:auto}
-.a-drop{position:absolute;top:65px;right:162px;width:560px;max-height:calc(100% - 81px);overflow-y:auto;background:var(--white);border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.28);padding:4px 0 8px;pointer-events:auto;animation:pop .16s ease-out}
-.a-drop .grp+.grp{border-top:1px solid var(--line)}
-.a-drop .glabel{padding:14px 20px 6px}
-.a-drop .prow,.a-drop .drow{padding-left:20px;padding-right:20px}
-.a-drop .nores,.a-drop .hint{padding:18px 20px}
-.a-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 20px 14px}
-.a-tiles .dtile{height:92px}
-.a-tiles .dtile span{font-size:22px}
-.gbtn{display:flex;align-items:center;justify-content:center;width:calc(100% - 40px);height:40px;margin:10px 20px 6px;border:1px solid var(--purple);border-radius:4px;color:var(--purple);font:500 14px/1 var(--body);letter-spacing:.02em;text-transform:uppercase}
-.gbtn:hover,.gbtn.active{background:var(--sel)}
-.is-mobile .hdr.a{height:128px;margin-bottom:-128px;flex-wrap:wrap;align-content:flex-start;padding:0 10px 0 16px}
-.is-mobile .hdr.a > .hdr-right{height:64px}
-.is-mobile .hdr.a.open{background:var(--black)}
-.is-mobile .a-mrow{display:block;flex:0 0 100%;padding:8px 6px 8px 0}
-.is-mobile .a-mrow .a-field{width:100%;height:48px;padding:0 8px 0 12px}
-.is-mobile .a-mrow .a-field input{font-size:16px}
-.is-mobile .a-scrim{display:none}
-.is-mobile .a-drop{top:128px;left:0;right:0!important;bottom:0;width:auto;max-height:none;border-radius:0;box-shadow:none;animation:none}
-.is-mobile .a-drop .glabel{padding:14px 16px 6px}
-.is-mobile .a-drop .prow,.is-mobile .a-drop .drow{padding-left:16px;padding-right:16px}
-.is-mobile .a-tiles{padding:4px 16px 14px}
-.is-mobile .gbtn{width:calc(100% - 32px);margin:10px 16px 6px}
-
 /* ---------- Option B · Search modal ---------- */
 .b-wrap{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px 16px}
 .b-overlay{position:absolute;inset:0;background:var(--b-overlay)}
@@ -207,7 +173,7 @@ svg{flex-shrink:0}
 .c-wrap{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column}
 .c-panel{position:relative;max-height:100%;overflow-y:auto;background:var(--c-overlay);color:var(--white);padding:160px 64px 48px;animation:drop .18s ease-out;flex-shrink:0}
 .c-rest{flex:1;min-height:0}
-.c-close,.d-close{position:absolute;top:104px;right:64px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--white)}
+.c-close{position:absolute;top:104px;right:64px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--white)}
 .c-field{display:flex;align-items:center;gap:10px;height:58px;padding:0 6px 0 12px;background:var(--white);border:2px solid var(--purple);border-radius:4px;color:var(--black)}
 .c-field input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font:400 20px/1 var(--body);color:var(--ink)}
 .c-field input::placeholder{color:var(--meta);font-weight:300}
@@ -233,44 +199,6 @@ svg{flex-shrink:0}
 .is-mobile .cprod img{width:92px;height:62px}
 .is-mobile .cprod .nm{font-size:22px}
 .is-mobile .obtn{width:100%}
-
-/* ---------- Option D · Full-screen search (dark) ---------- */
-.d-wrap{position:absolute;inset:0;z-index:25;overflow-y:auto;background:var(--c-overlay);color:var(--white);animation:drop .18s ease-out}
-.d-inner{max-width:1328px;margin:0 auto;padding:150px 64px 64px}
-.d-input{display:flex;align-items:center;gap:20px;height:96px;border-bottom:2px solid rgba(255,255,255,.55)}
-.d-input input{flex:1;min-width:0;height:100%;border:0;outline:none;background:transparent;font:700 72px/1 var(--cond);text-transform:uppercase;color:var(--white)}
-.d-input input::placeholder{color:#5E5E5E}
-.d-clear{font:700 14px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--white)}
-.d-main{margin-top:36px}
-.d-main .glabel{padding-bottom:10px}
-.d-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.d-tiles .dtile{height:230px}
-.d-tiles .dtile span{font-size:32px;bottom:6px}
-.d-cols{display:grid;grid-template-columns:320px minmax(0,1fr);gap:72px;align-items:start}
-.d-col{display:flex;flex-direction:column;gap:16px;min-width:0}
-.d-col .crow{padding:12px 10px}
-.d-col .obtn{align-self:flex-start;margin-top:4px}
-.d-cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-16px;padding-right:16px}
-.d-cards::-webkit-scrollbar{display:none}
-.dcard{position:relative;flex:0 0 228px;height:200px;overflow:hidden;color:var(--white);text-align:left;background:#222;scroll-snap-align:start}
-.dcard img{width:100%;height:100%;object-fit:cover}
-.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75))}
-.dcard .tx{position:absolute;z-index:1;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:2px}
-.dcard .ty{font:700 12px/14px var(--cond);letter-spacing:.05em;text-transform:uppercase;color:var(--orange-30)}
-.dcard .nm{font:700 22px/1.1 var(--cond);text-transform:uppercase}
-.dcard .lc{font:400 13px/15px var(--body);color:var(--d-meta)}
-.dcard.active{outline:2px solid var(--white);outline-offset:-2px}
-.is-mobile .d-inner{padding:80px 16px 28px}
-.is-mobile .d-close,.is-mobile .d-input svg{display:none}
-.is-mobile .d-input{height:64px;gap:10px}
-.is-mobile .d-input input{font-size:44px}
-.is-mobile .d-main{margin-top:22px}
-.is-mobile .d-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.is-mobile .d-tiles .dtile{height:150px}
-.is-mobile .d-tiles .dtile span{font-size:20px;left:10px}
-.is-mobile .d-cols{display:flex;flex-direction:column;gap:22px}
-.is-mobile .d-col{gap:22px}
-.is-mobile .d-col .obtn{align-self:stretch}
 
 /* ---------- Results page ---------- */
 .r-hero{padding:150px 64px 44px;color:var(--white);background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),#1a1a1a url('img/hero-water-top.jpg') center top/cover}
@@ -315,7 +243,6 @@ svg{flex-shrink:0}
 .foot{background:var(--black);color:#B3B3B3;padding:48px 64px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px}
 .foot b{display:block;font:700 32px/1 var(--cond);text-transform:uppercase;color:var(--white);margin-bottom:10px}
 .is-mobile .r-hero{padding:96px 20px 28px}
-.is-mobile .hdr.a ~ #view .r-hero{padding-top:156px}
 .is-mobile .r-hero h2{font-size:40px}
 .is-mobile .r-tabs{padding:0 20px;gap:22px}
 .is-mobile .r-body{padding:28px 20px 56px;gap:40px}
@@ -336,24 +263,23 @@ svg{flex-shrink:0}
   --t-b1:300 20px/32px var(--body); --t-b2:300 16px/1.5 var(--body); --t-b3:300 14px/1.4 var(--body);
 }
 mark{font-weight:inherit;color:var(--purple)}
-.dark mark,.scard mark,.dcard mark,.cprod mark{color:var(--orange-30)}
+.dark mark,.cprod mark{color:var(--orange-30)}
 .scard mark{color:inherit}
-.glabel span,.dtype,.cprod .ty,.dcard .ty{font:var(--t-btn2);letter-spacing:0;text-transform:uppercase}
+.glabel span,.dtype,.cprod .ty{font:var(--t-btn2);letter-spacing:0;text-transform:uppercase}
 .pname,.dname,.cchip,.crow{font:var(--t-b2)}
-.pmeta,.dloc,.crow .mt,.cprod .lc,.dcard .lc,.hint,.more,.foot,.nores p{font:var(--t-b3)}
-.cprod .nm,.dcard .nm,.dtile span,.a-tiles .dtile span{font:var(--t-h7);text-transform:uppercase}
-.c-tiles .dtile span,.d-tiles .dtile span,.r-sec h3,.scard .tt,.foot b{font:var(--t-h6);text-transform:uppercase}
+.pmeta,.dloc,.crow .mt,.cprod .lc,.hint,.more,.foot,.nores p{font:var(--t-b3)}
+.cprod .nm,.dtile span{font:var(--t-h7);text-transform:uppercase}
+.c-tiles .dtile span,.r-sec h3,.scard .tt,.foot b{font:var(--t-h6);text-transform:uppercase}
 .nores h4{font:var(--t-h8);text-transform:uppercase}
-.seeall,.b-clear,.b-cancel,.d-clear,.gbtn,.obtn,.pbtn,.enquire,.menu a,.s-trigger,.tab,.scard .sb{font:var(--t-btn);letter-spacing:0;text-transform:uppercase}
+.seeall,.b-clear,.b-cancel,.obtn,.pbtn,.enquire,.menu a,.s-trigger,.tab,.scard .sb{font:var(--t-btn);letter-spacing:0;text-transform:uppercase}
 .b-field input,.c-field input{font:var(--t-b1)}
-.a-field input,.d-trig span{font:var(--t-b3)}
 .r-field input,.r-q .count{font:var(--t-b2)}
 .crumb{font:var(--t-b3);text-transform:uppercase;letter-spacing:0}
-.d-input input,.r-hero h2{font:var(--t-h2);text-transform:uppercase}
-.is-mobile .d-input input,.is-mobile .r-hero h2{font:var(--t-h5)}
-.is-mobile .b-field input,.is-mobile .c-field input,.is-mobile .a-mrow .a-field input{font:var(--t-b2)}
+.r-hero h2{font:var(--t-h2);text-transform:uppercase}
+.is-mobile .r-hero h2{font:var(--t-h5)}
+.is-mobile .b-field input,.is-mobile .c-field input{font:var(--t-b2)}
 .is-mobile .cprod .nm,.is-mobile .r-sec h3,.is-mobile .scard .tt{font:var(--t-h7)}
-.is-mobile .c-tiles .dtile span,.is-mobile .d-tiles .dtile span{font:var(--t-h8)}
+.is-mobile .c-tiles .dtile span{font:var(--t-h8)}
 .is-mobile .enquire{font:var(--t-btn2)}
 </style>
 </head>
@@ -362,10 +288,8 @@ mark{font-weight:inherit;color:var(--purple)}
   <div class="chrome-row">
     <h1>Search prototype<small>Glide · Custom Search Bar · built from the Figma frames</small></h1>
     <div class="seg" role="group" aria-label="Layout option">
-      <button type="button" data-act="option" data-val="A" aria-pressed="false">A · Inline dropdown</button>
-      <button type="button" data-act="option" data-val="B" aria-pressed="true">B · Search modal</button>
-      <button type="button" data-act="option" data-val="C" aria-pressed="false">C · Mega panel</button>
-      <button type="button" data-act="option" data-val="D" aria-pressed="false">D · Full-screen</button>
+      <button type="button" data-act="option" data-val="B" aria-pressed="true">A · Search modal</button>
+      <button type="button" data-act="option" data-val="C" aria-pressed="false">B · Mega panel</button>
     </div>
     <div class="seg dev-seg" role="group" aria-label="Viewport">
       <button type="button" data-act="device" data-val="desktop" aria-pressed="true">Desktop</button>
@@ -388,12 +312,6 @@ mark{font-weight:inherit;color:var(--purple)}
     <div class="scroller" id="scroller">
       <header class="hdr" id="hdr"></header>
       <main id="view"></main>
-    </div>
-
-    <!-- Option A: dropdown under the header field -->
-    <div class="a-wrap" id="a-wrap" hidden>
-      <div class="a-scrim" data-act="close"></div>
-      <div class="a-drop" id="a-drop" role="listbox" aria-label="Results"></div>
     </div>
 
     <!-- Option B: modal -->
@@ -428,20 +346,6 @@ mark{font-weight:inherit;color:var(--purple)}
         <div class="c-main" id="c-main" role="listbox" aria-label="Results"></div>
       </div>
       <div class="c-rest" data-act="close"></div>
-    </div>
-
-    <!-- Option D: full-screen search -->
-    <div class="d-wrap dark" id="d-wrap" role="dialog" aria-label="Search" hidden>
-      <button type="button" class="d-close" data-act="close" aria-label="Close search"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <div class="d-inner">
-        <div class="d-input">
-          <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
-          <label for="d-input" class="sr">Where to?</label>
-          <input id="d-input" data-q type="search" placeholder="Where to?" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="d-main">
-          <button type="button" class="d-clear" data-act="clearq">Clear</button>
-        </div>
-        <div class="d-main" id="d-main" role="listbox" aria-label="Results"></div>
-      </div>
     </div>
 
     <div class="toast" id="toast" role="status" hidden></div>
@@ -603,27 +507,11 @@ function skelLight(pad){
 const crow=(it,meta)=>`<button type="button" class="crow" ${opt(it)}><span class="nm">${hl(it.name)}</span>${meta?`<span class="mt">${esc(placeMeta(it))}</span>`:''}</button>`;
 const cprod=it=>`<button type="button" class="cprod" ${opt(it)}><img src="${IMG(it.img)}" alt="" loading="lazy"><span class="t"><span class="ty">${typeLabel(it)}</span><span class="nm">${hl(it.name)}</span><span class="lc">${esc(it.label)}</span></span></button>`;
 const cchip=it=>`<button type="button" class="cchip" ${opt(it)}>${ICON[it.kind]}<span>${hl(it.name)}</span></button>`;
-const dcard=it=>`<button type="button" class="dcard" ${opt(it)}><img src="${IMG(it.img)}" alt="" loading="lazy"><span class="tx"><span class="ty">${typeLabel(it)}</span><span class="nm">${hl(it.name)}</span><span class="lc">${esc(it.label)}</span></span></button>`;
 const darkCol=(g,body)=>`<div class="c-col" role="group" aria-label="${g.t}">${glabel(g)}${body}</div>`;
 function skelDark(widths){
   const col=n=>`<div><div class="skel" style="width:110px;height:13px;margin-bottom:18px"></div>${Array.from({length:n},()=>`<div class="skel" style="width:70%;height:18px;margin:14px 8px"></div>`).join('')}</div>`;
   const prod=`<div><div class="skel" style="width:120px;height:13px;margin-bottom:18px"></div>${[1,2,3].map(()=>`<div style="display:flex;gap:20px;padding:6px 8px"><div class="skel" style="width:96px;height:64px"></div><div style="display:flex;flex-direction:column;gap:6px;flex:1"><div class="skel" style="width:80px;height:11px"></div><div class="skel" style="width:60%;height:22px"></div><div class="skel" style="width:40%;height:12px"></div></div></div>`).join('')}</div>`;
   return widths.map(w=>w==='p'?prod:col(w)).join('');
-}
-
-/* ================= Option A · Inline dropdown ================= */
-function renderA(){
-  optIdx=0;
-  const st=panelState(); let html='';
-  if(st==='empty') html=`<div class="glabel" style="padding-top:16px"><span>Popular destinations</span></div><div class="a-tiles">${countries().map(dtile).join('')}</div>`;
-  else if(st==='short') html=`<p class="hint">Type at least 2 characters to search.</p>`;
-  else if(st==='loading') html=skelLight(isMobile()?16:20);
-  else if(st==='none') html=noResults();
-  else html=lightGroups(search())+`<button type="button" class="gbtn" data-act="results" ${optRaw()}>See all results</button>`;
-  const d=$('#a-drop'); d.innerHTML=html;
-  // Desktop: the dropdown's right edge lines up with the header field.
-  const f=$('#hdr .a-field');
-  if(!isMobile()&&f){ const dr=$('#device').getBoundingClientRect(), fr=f.getBoundingClientRect(); d.style.right=Math.max(16,dr.right-fr.right)+'px'; }
 }
 
 /* ================= Option B · Search modal ================= */
@@ -661,48 +549,21 @@ function renderC(){
   $('#c-main').innerHTML=html;
 }
 
-/* ================= Option D · Full-screen search ================= */
-function renderD(){
-  optIdx=0;
-  const st=panelState(), m=isMobile(); let html='';
-  if(st==='empty') html=`<div class="glabel"><span>Popular destinations</span></div><div class="d-tiles">${countries().map(dtile).join('')}</div>`;
-  else if(st==='short') html=`<p class="hint">Type at least 2 characters to search.</p>`;
-  else if(st==='loading') html=`<div class="d-cols">${m?skelDark([2,2,'p']):skelDark([4,'p'])}</div>`;
-  else if(st==='none') html=noResults();
-  else {
-    const gs=grouped(search()), see=`<button type="button" class="obtn" data-act="results" ${optRaw()}>See all results</button>`;
-    const block=g=>`<div role="group" aria-label="${g.t}">${glabel(g)}${g.k==='product'?(m?`<div class="d-cards">${shown(g).map(dcard).join('')}</div>`:shown(g).map(cprod).join('')):shown(g).map(it=>crow(it,true)).join('')}</div>`;
-    const left=gs.filter(g=>['country','region','subcat'].includes(g.k)), right=gs.filter(g=>['product','page'].includes(g.k));
-    html=m?`<div class="d-col">${gs.map(block).join('')}${see}</div>`
-      :`<div class="d-cols"><div class="d-col">${left.map(block).join('')}</div><div class="d-col">${right.map(block).join('')}${see}</div></div>`;
-  }
-  $('#d-main').innerHTML=html;
-}
-
 /* ================= Header, home, results page ================= */
 function renderHeader(){
   const o=state.option, m=isMobile(), h=$('#hdr');
   h.className=`hdr ${o.toLowerCase()}${state.open?' open':''}`;
   const menu=`<nav class="menu" aria-label="Main">${['Destinations','Surf Resorts','Surf Charters','Inspiration','Unique Trips'].map(l=>`<a href="#" data-act="toast" data-val="the ${l} page">${l}</a>`).join('')}</nav>`;
-  const aField=`<div class="a-field${state.open?' on':''}">${I.search}<label for="a-input" class="sr">Where do you want to surf?</label><input id="a-input" data-q type="search" placeholder="Where do you want to surf?" autocomplete="off" role="combobox" aria-expanded="${state.open}" aria-controls="a-drop"><button type="button" class="clear" data-act="clearq" aria-label="Clear search"></button></div>`;
   let trig='';
-  if(o==='A'&&!m) trig=aField;
   if(o==='B') trig=`<button type="button" class="s-trigger" data-act="open" aria-haspopup="dialog">${I.search22}<span>Search</span></button>`;
   if(o==='C'&&!state.open) trig=`<button type="button" class="s-icon" data-act="open" aria-label="Open search">${I.search28}</button>`;
-  if(o==='D'&&!state.open) trig=`<button type="button" class="a-field d-trig" data-act="open" aria-haspopup="dialog">${I.search}<span>Where do you want to surf?</span></button>`;
-  const xMode=state.open&&(o==='C'||o==='D');
-  const mSearch=o==='A'?'':`<button type="button" class="m-btn" data-act="${xMode?'close':'open'}" aria-label="${xMode?'Close search':'Open search'}">${xMode?I.x24:I.search24}</button>`;
+  const xMode=state.open&&o==='C';
+  const mSearch=`<button type="button" class="m-btn" data-act="${xMode?'close':'open'}" aria-label="${xMode?'Close search':'Open search'}">${xMode?I.x24:I.search24}</button>`;
   h.innerHTML=`<a class="logo" href="#" data-act="home" aria-label="Glide Surf Travel home">${LOGO}</a>${menu}
     <div class="hdr-right">${trig}${mSearch}
       <a class="enquire" href="#" data-act="toast" data-val="the enquiry form">Enquire</a>
       <button type="button" class="m-btn" aria-label="Open menu" data-act="toast" data-val="the main menu">${I.menu}</button></div>
-    ${o==='A'&&m?`<div class="a-mrow">${aField}</div>`:''}`;
-}
-// Option A keeps its header input while opening and closing, so focus and caret stay put.
-function paintAHeader(){
-  $('#hdr').classList.toggle('open',state.open);
-  const f=$('#hdr .a-field'); if(f) f.classList.toggle('on',state.open);
-  const i=$('#a-input'); if(i) i.setAttribute('aria-expanded',state.open);
+`;
 }
 function renderHome(){
   // The Figma hero image already contains the "Chasing perfect." headline and intro copy.
@@ -750,17 +611,19 @@ function renderResults(){
 function syncInputs(){
   document.querySelectorAll('[data-q]').forEach(i=>{if(i!==document.activeElement) i.value=state.q;});
   document.querySelectorAll('.clear[data-act="clearq"]').forEach(b=>{b.hidden=!state.q;b.innerHTML=I.x20;});
-  document.querySelectorAll('.b-clear,.d-clear').forEach(b=>b.hidden=!state.q);
+  document.querySelectorAll('.b-clear').forEach(b=>b.hidden=!state.q);
 }
-const WRAPS={A:'#a-wrap',B:'#b-wrap',C:'#c-wrap',D:'#d-wrap'};
-const ROOTS={A:'#a-drop',B:'#b-body',C:'#c-main',D:'#d-main'};
-const INPUTS={A:'#a-input',B:'#b-input',C:'#c-input',D:'#d-input'};
+// Internal keys: B = search modal, C = mega panel. They are presented as Option A and Option B.
+const LABEL={B:'A',C:'B'}, FROM_LABEL={A:'B',B:'C'};
+const WRAPS={B:'#b-wrap',C:'#c-wrap'};
+const ROOTS={B:'#b-body',C:'#c-main'};
+const INPUTS={B:'#b-input',C:'#c-input'};
 function render(){
   $('#device').classList.toggle('is-mobile',isMobile());
   document.querySelectorAll('[data-act="option"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===state.option));
   document.querySelectorAll('[data-act="device"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===state.device));
   for(const [o,sel] of Object.entries(WRAPS)) $(sel).hidden=!(state.open&&state.option===o);
-  if(state.open) ({A:renderA,B:renderB,C:renderC,D:renderD})[state.option]();
+  if(state.open) ({B:renderB,C:renderC})[state.option]();
   if(state.view==='results') renderResults();
   syncInputs(); paintActive();
 }
@@ -774,13 +637,12 @@ function setQ(q,{instant=false}={}){
 }
 function openSearch(){
   state.open=true; state.active=-1;
-  if(state.option==='A'){ paintAHeader(); render(); }
-  else { renderHeader(); render(); }
+  renderHeader(); render();
   requestAnimationFrame(()=>{const i=$(INPUTS[state.option]); if(i&&document.activeElement!==i) i.focus();});
 }
 function closeSearch(){
   state.open=false; state.loading=false;
-  if(state.option==='A'){ paintAHeader(); $('#a-input')?.blur(); } else renderHeader();
+  renderHeader();
   render();
 }
 function goResults(){
@@ -809,7 +671,7 @@ document.addEventListener('click',e=>{
   const a=el.dataset.act, v=el.dataset.val;
   if(el.tagName==='A'||el.tagName==='BUTTON') e.preventDefault();
   switch(a){
-    case 'option': state.option=v; state.open=false; history.replaceState(null,'','#option-'+v.toLowerCase()); renderHeader(); render(); break;
+    case 'option': state.option=v; state.open=false; history.replaceState(null,'','#option-'+LABEL[v].toLowerCase()); renderHeader(); render(); break;
     case 'device': state.device=v; renderHeader(); render(); break;
     case 'try': if(state.view==='results') goHome(); openSearch(); setQ(v); break;
     case 'open': openSearch(); break;
@@ -825,8 +687,7 @@ document.addEventListener('click',e=>{
     default: render();
   }
 });
-document.addEventListener('focusin',e=>{ if(e.target.id==='a-input'&&!state.open) openSearch(); });
-document.addEventListener('input',e=>{ if(!e.target.matches('[data-q]')) return; if(e.target.id==='a-input'&&!state.open) openSearch(); setQ(e.target.value); });
+document.addEventListener('input',e=>{ if(!e.target.matches('[data-q]')) return; setQ(e.target.value); });
 document.addEventListener('keydown',e=>{
   const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
   if(e.key==='/'&&!typing){e.preventDefault();openSearch();return;}
@@ -837,15 +698,14 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowUp'){e.preventDefault();state.active=Math.max(-1,state.active-1);paintActive();}
   else if(e.key==='Enter'){e.preventDefault(); const cur=list[state.active]; if(cur) cur.click(); else if(qOk()) goResults();}
 });
-window.addEventListener('resize',()=>{ if(state.open&&state.option==='A') renderA(); });
 
 /* ================= Boot ================= */
 (function boot(){
-  const h=location.hash.match(/^#option-([abcd])$/); if(h) state.option=h[1].toUpperCase();
+  const h=location.hash.match(/^#option-([ab])$/i); if(h) state.option=FROM_LABEL[h[1].toUpperCase()];
   if(window.innerWidth<=760) state.device='mobile';
-  // Preset states for review links, e.g. ?opt=D&dev=mobile&q=indo&view=results&tab=page
+  // Preset states for review links, e.g. ?opt=B&dev=mobile&q=indo&view=results&tab=page (A = search modal, B = mega panel)
   const p=new URLSearchParams(location.search);
-  if(p.get('opt')&&/^[abcd]$/i.test(p.get('opt'))) state.option=p.get('opt').toUpperCase();
+  if(p.get('opt')&&/^[ab]$/i.test(p.get('opt'))) state.option=FROM_LABEL[p.get('opt').toUpperCase()];
   if(p.get('dev')) state.device=p.get('dev')==='mobile'?'mobile':'desktop';
   if(p.get('q')!==null) state.q=p.get('q');
   renderHeader(); renderHome();
