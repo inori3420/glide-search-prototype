@@ -304,10 +304,6 @@ svg{flex-shrink:0}
 .schips{display:flex;flex-wrap:wrap;gap:12px}
 .schip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid #D9D9E0;border-radius:4px;font:400 14px/1 var(--body);color:var(--ink)}
 .schip:hover{border-color:var(--purple)}
-.plist{display:flex;flex-direction:column;max-width:640px}
-.plist .prow{padding:7px 0}
-.plist .prow:hover{background:none}
-.plist .prow:hover .pname{text-decoration:underline;text-underline-offset:3px}
 .more{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tab-off);font-size:14px}
 .pbtn{height:37px;padding:0 16px;border-radius:4px;background:var(--purple);color:var(--white);font:700 14px/16px var(--body);text-transform:uppercase}
 .pbtn:hover{background:var(--purple-ink)}
@@ -465,10 +461,10 @@ const ITEMS = [
   P('p9','resort','Anantara Peace Haven Tangalle','Sri Lanka','South West Sri Lanka','anantara'),
   P('p10','resort','Eraeliya Villas & Gardens','Sri Lanka','South West Sri Lanka','eraeliya',['family']),
   // Pages: journal articles and site pages
-  {id:'g1',kind:'page',name:'Indonesia surf season guide',meta:'Journal',countries:[],kw:['indo','season','when']},
-  {id:'g2',kind:'page',name:'Indo boat trip packing list',meta:'Journal',countries:[],kw:['indonesia','charter','boat']},
-  {id:'g3',kind:'page',name:'Sri Lanka surf guide',meta:'Journal',countries:[],kw:[]},
-  {id:'g4',kind:'page',name:'Surf and yoga: a balanced week',meta:'Journal',countries:[],kw:['wellness']},
+  {id:'g1',kind:'page',name:'Indonesia surf season guide',meta:'Journal',img:'kudanil',countries:[],kw:['indo','season','when']},
+  {id:'g2',kind:'page',name:'Indo boat trip packing list',meta:'Journal',img:'dbora',countries:[],kw:['indonesia','charter','boat']},
+  {id:'g3',kind:'page',name:'Sri Lanka surf guide',meta:'Journal',img:'srilanka',countries:[],kw:[]},
+  {id:'g4',kind:'page',name:'Surf and yoga: a balanced week',meta:'Journal',img:'yoga',countries:[],kw:['wellness']},
   {id:'g5',kind:'page',name:'About Us',meta:'Page',countries:[],kw:['glide','team','company']},
   {id:'g6',kind:'page',name:'FAQs',meta:'Page',countries:[],kw:['help','questions']},
   {id:'g7',kind:'page',name:'Privacy Policy',meta:'Page',countries:[],kw:['privacy','data']}
@@ -677,7 +673,9 @@ function renderHome(){
   // The Figma hero image already contains the "Chasing perfect." headline and intro copy.
   $('#view').innerHTML=`<section class="home" aria-label="Chasing perfect. We tailor each surf trip to match your unique vision and needs."></section>`;
 }
-const scard=(it,place)=>`<button type="button" class="scard${place?' place':''}" ${opt(it)}><img src="${IMG(it.img||'hero-water-top')}" alt="" loading="lazy"><span class="tx"><span class="sb">${esc(subLine(it))}</span><span class="tt">${hl(it.name)}</span></span></button>`;
+// Items without a sample photo borrow one (no text baked in) so every card has an image.
+const FALLBACK=['cape','anantara','seriti','eraeliya','srinoa','nihi','kudanil'];
+const scard=(it,place)=>`<button type="button" class="scard${place?' place':''}" ${opt(it)}><img src="${IMG(it.img||FALLBACK[it.order%FALLBACK.length])}" alt="" loading="lazy"><span class="tx"><span class="sb">${esc(subLine(it))}</span><span class="tt">${hl(it.name)}</span></span></button>`;
 function renderResults(){
   optIdx=0;
   const list=search(), gs=grouped(list), by=Object.fromEntries(gs.map(g=>[g.k,g]));
@@ -708,7 +706,7 @@ function renderResults(){
     if(want('product')){ const g=by.product, s=g.items.slice(0,state.tab==='product'?g.items.length:state.limit);
       html+=`<div class="r-sec">${head(g)}<div class="cards">${s.map(it=>scard(it)).join('')}</div>
       ${g.items.length>s.length?`<div class="more">Showing ${s.length} of ${g.items.length}<button type="button" class="pbtn" data-act="more">Show more</button></div>`:''}</div>`;}
-    if(want('page')) html+=`<div class="r-sec">${head(by.page)}<div class="plist">${by.page.items.map(prow).join('')}</div></div>`;
+    if(want('page')) html+=`<div class="r-sec">${head(by.page)}<div class="cards">${by.page.items.map(it=>scard(it,true)).join('')}</div></div>`;
   }
   $('#r-body').innerHTML=html;
 }
