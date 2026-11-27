@@ -301,9 +301,6 @@ svg{flex-shrink:0}
 .scard .sb{font:700 14px/1.2 var(--cond);letter-spacing:.02em;text-transform:uppercase}
 .scard .tt{font:700 32px/1.1 var(--cond);text-transform:uppercase}
 .scard:hover .tt{text-decoration:underline;text-underline-offset:5px}
-.schips{display:flex;flex-wrap:wrap;gap:12px}
-.schip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid #D9D9E0;border-radius:4px;font:400 14px/1 var(--body);color:var(--ink)}
-.schip:hover{border-color:var(--purple)}
 .more{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--tab-off);font-size:14px}
 .pbtn{height:37px;padding:0 16px;border-radius:4px;background:var(--purple);color:var(--white);font:700 14px/16px var(--body);text-transform:uppercase}
 .pbtn:hover{background:var(--purple-ink)}
@@ -432,6 +429,7 @@ const REGIONS=[['Mentawai','Indonesia'],['Bali','Indonesia'],['Indo Pacific','In
   ['Northern Nicaragua','Nicaragua'],['South East Sri Lanka','Sri Lanka'],['South West Sri Lanka','Sri Lanka'],['Java','Indonesia'],['Southern Atolls','Maldives'],
   ['Central Atolls','Maldives'],['Northern Atolls','Maldives'],['Male Atolls','Maldives']];
 // Subcategories: the 26 published items in the CMS "Subcategories" collection (draft "Test Subcategory" left out), in CMS list order.
+const REGION_IMG={'Mentawai':'aloita','Bali':'srinoa','Java':'indosatu','Eastern Indonesia':'nihi','Sumatra':'seriti','Indo Pacific':'kudanil','South West Sri Lanka':'cape','South East Sri Lanka':'anantara'};
 const SUBCATS=['Rest of the World Surf Charters','Maldives Surf Charters','Indonesia Surf Charters','Coaching Trips','Under The Radar','Private Villas','Strike Missions',
   'Beginners','Surf & Dive','Surf & Fish','Barrels','Surf & Yoga','Honeymoon & Couples','Family Surf Trips','Ultimate Luxury','South Pacific Surf Resorts',
   'Latin America Surf Resorts','Indonesia Surf Resorts','Maldives Surf Resorts','Solo Travellers Surf Resorts','Beginners Surf Resorts','Barrels Surf Resorts',
@@ -447,7 +445,7 @@ const P=(id,sub,name,country,label,img,kw=[])=>({id,kind:'product',sub,name,coun
 const ITEMS = [
   // Countries: the 47 published items in the CMS "Countries" collection (only four have sample photos here)
   ...COUNTRY_NAMES.map((n,i)=>C('c'+i,n,COUNTRY_IMG[n]||null,n==='Indonesia'?['indo']:[])),
-  ...REGIONS.map(([n,c],i)=>({id:'r'+i,kind:'region',name:n,countries:[c],kw:[]})),
+  ...REGIONS.map(([n,c],i)=>({id:'r'+i,kind:'region',name:n,countries:[c],img:REGION_IMG[n]||null,kw:[]})),
   ...SUBCATS.map((n,i)=>({id:'s'+i,kind:'subcat',name:n,meta:subMeta(n),img:SUB_IMG[n]||null,countries:subCountry(n)?[subCountry(n)]:[],kw:subCountry(n)==='Indonesia'?['indo']:[]})),
   // Products: resorts and charters
   P('p1','resort','NIHI Sumba','Indonesia','Eastern Indonesia','nihi'),
@@ -498,7 +496,7 @@ const I={
 const ICON={country:I.globe,region:I.pin,subcat:I.exploreS,page:I.doc};
 const typeLabel=it=>({country:'Country',region:'Region',subcat:'Subcategory',page:it.meta})[it.kind]||({charter:'Surf charter',resort:'Surf resort',inspiration:'Inspiration'})[it.sub];
 const placeMeta=it=>it.kind==='country'?'Country':it.kind==='region'?it.countries[0]:it.meta;
-const subLine=it=>it.kind==='product'?`${typeLabel(it)} · ${it.label}`:it.kind==='country'?'Country':it.kind==='subcat'?(it.countries[0]?`Subcategory · ${it.countries[0]}`:'Subcategory'):typeLabel(it);
+const subLine=it=>it.kind==='product'?`${typeLabel(it)} · ${it.label}`:it.kind==='country'?'Country':it.kind==='region'?`Region · ${it.countries[0]}`:it.kind==='subcat'?(it.countries[0]?`Subcategory · ${it.countries[0]}`:'Subcategory'):typeLabel(it);
 const qOk=()=>norm(state.q).length>=2;
 const isMobile=()=>state.device==='mobile';
 
@@ -701,7 +699,7 @@ function renderResults(){
     const want=k=>by[k]&&(state.tab==='all'||state.tab===k);
     const head=g=>`<h3>${g.t}<em>${g.items.length}</em></h3>`;
     if(want('country')) html+=`<div class="r-sec">${head(by.country)}<div class="cards">${by.country.items.map(it=>scard(it,true)).join('')}</div></div>`;
-    if(want('region')) html+=`<div class="r-sec">${head(by.region)}<div class="schips">${by.region.items.map(it=>`<button type="button" class="schip" ${opt(it)}>${I.globe}<span>${hl(it.name)}</span></button>`).join('')}</div></div>`;
+    if(want('region')) html+=`<div class="r-sec">${head(by.region)}<div class="cards">${by.region.items.map(it=>scard(it,true)).join('')}</div></div>`;
     if(want('subcat')) html+=`<div class="r-sec">${head(by.subcat)}<div class="cards">${by.subcat.items.map(it=>scard(it,true)).join('')}</div></div>`;
     if(want('product')){ const g=by.product, s=g.items.slice(0,state.tab==='product'?g.items.length:state.limit);
       html+=`<div class="r-sec">${head(g)}<div class="cards">${s.map(it=>scard(it)).join('')}</div>
