@@ -326,6 +326,35 @@ svg{flex-shrink:0}
 .is-mobile .foot{padding:32px 20px}
 
 .toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:120;background:#1C1C24;color:var(--white);padding:10px 16px;border-radius:6px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+
+/* ===== Text styles: only the styles defined in the Figma file are used =====
+   H2 Cond Bold 72 · H5 40 · H6 32 · H7 24 · H8 18 (all upper) · Button Label Roboto Bold 14 upper · Button Label 2 Bold 12 upper
+   Body 1 Light 20/32 · Body 2 Light 16/150% · Body 3 Light 14. Search matches are highlighted by colour, not weight. */
+:root{
+  --t-h2:700 72px/1 var(--cond); --t-h5:700 40px/1.1 var(--cond); --t-h6:700 32px/1.1 var(--cond); --t-h7:700 24px/1.15 var(--cond); --t-h8:700 18px/1.2 var(--cond);
+  --t-btn:700 14px/16px var(--body); --t-btn2:700 12px/14px var(--body);
+  --t-b1:300 20px/32px var(--body); --t-b2:300 16px/1.5 var(--body); --t-b3:300 14px/1.4 var(--body);
+}
+mark{font-weight:inherit;color:var(--purple)}
+.dark mark,.scard mark,.dcard mark,.cprod mark{color:var(--orange-30)}
+.scard mark{color:inherit}
+.glabel span,.dtype,.cprod .ty,.dcard .ty{font:var(--t-btn2);letter-spacing:0;text-transform:uppercase}
+.pname,.dname,.cchip,.crow{font:var(--t-b2)}
+.pmeta,.dloc,.crow .mt,.cprod .lc,.dcard .lc,.hint,.more,.foot,.nores p{font:var(--t-b3)}
+.cprod .nm,.dcard .nm,.dtile span,.a-tiles .dtile span{font:var(--t-h7);text-transform:uppercase}
+.c-tiles .dtile span,.d-tiles .dtile span,.r-sec h3,.scard .tt,.foot b{font:var(--t-h6);text-transform:uppercase}
+.nores h4{font:var(--t-h8);text-transform:uppercase}
+.seeall,.b-clear,.b-cancel,.d-clear,.gbtn,.obtn,.pbtn,.enquire,.menu a,.s-trigger,.tab,.scard .sb{font:var(--t-btn);letter-spacing:0;text-transform:uppercase}
+.b-field input,.c-field input{font:var(--t-b1)}
+.a-field input,.d-trig span{font:var(--t-b3)}
+.r-field input,.r-q .count{font:var(--t-b2)}
+.crumb{font:var(--t-b3);text-transform:uppercase;letter-spacing:0}
+.d-input input,.r-hero h2{font:var(--t-h2);text-transform:uppercase}
+.is-mobile .d-input input,.is-mobile .r-hero h2{font:var(--t-h5)}
+.is-mobile .b-field input,.is-mobile .c-field input,.is-mobile .a-mrow .a-field input{font:var(--t-b2)}
+.is-mobile .cprod .nm,.is-mobile .r-sec h3,.is-mobile .scard .tt{font:var(--t-h7)}
+.is-mobile .c-tiles .dtile span,.is-mobile .d-tiles .dtile span{font:var(--t-h8)}
+.is-mobile .enquire{font:var(--t-btn2)}
 </style>
 </head>
 <body>
